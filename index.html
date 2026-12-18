@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qnet — Ders Programı &amp; Çalışma Planlayıcı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <h1>Qnet</h1>
+          <p class="subtitle">Ders Programı, Ajanda, Takvim &amp; Odak</p>
+        </div>
+      </div>
+      <div class="row wrap">
+        <span class="privacy-pill">%100 Offline • Reklamsız • Veri Çıkışı Yok</span>
+        <button id="themeToggleBtn" type="button" class="small">Koyu Mod</button>
+      </div>
+    </header>
+
+    <nav class="quick-pills" aria-label="Bölümler">
+      <button type="button" class="pill active" data-jump="sec-overview">Genel Bakış</button>
+      <button type="button" class="pill" data-jump="sec-schedule">Ders Programı</button>
+      <button type="button" class="pill" data-jump="sec-calendar">Takvim &amp; Ajanda</button>
+      <button type="button" class="pill" data-jump="sec-focus">Odak Zamanlayıcı</button>
+      <button type="button" class="pill" data-jump="sec-backup">Yedek</button>
+    </nav>
+
+    <section id="sec-overview" class="card">
+      <div class="row between wrap">
+        <div>
+          <h2>Genel Bakış &amp; Haftalık Rapor</h2>
+          <p id="todayHeading" class="muted"></p>
+        </div>
+        <div class="row">
+          <label for="dailyGoalInput" class="muted">Günlük Hedef (dk):</label>
+          <input id="dailyGoalInput" type="number" min="10" max="720" value="90" class="input-sm" />
+          <button id="saveGoalBtn" type="button" class="small primary">Kaydet</button>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="report-card">
+          <div class="row between">
+            <span class="chip-tag blue">Haftalık Çalışma Grafiği</span>
+            <span id="upcomingBadge" class="muted">0 bekleyen etkinlik</span>
+          </div>
+          <div id="weeklySparkline" class="sparkline-wrap"></div>
+          <div id="weeklySparkLabels" class="spark-labels"></div>
+        </div>
+
+        <div class="stats-stack">
+          <div class="stat-box">
+            <div class="row between">
+              <span class="stat-label">Bugün</span>
+              <span id="pct1dLabel" class="stat-pct">%0</span>
+            </div>
+            <div id="stat1d" class="stat-value">0 dk</div>
+            <div id="goal1dText" class="stat-sub">Hedef: 90 dk</div>
+            <div class="progress-bar"><div id="bar1d" class="progress-fill"></div></div>
+          </div>
+
+          <div class="stat-box">
+            <div class="row between">
+              <span class="stat-label">Son 7 Gün</span>
+              <span id="pct7dLabel" class="stat-pct">%0</span>
+            </div>
+            <div id="stat7d" class="stat-value">0 dk</div>
+            <div id="goal7dText" class="stat-sub">Hedef: 630 dk</div>
+            <div class="progress-bar"><div id="bar7d" class="progress-fill green"></div></div>
+          </div>
+
+          <div class="stat-box">
+            <div class="row between">
+              <span class="stat-label">Son 30 Gün</span>
+              <span id="pct30dLabel" class="stat-pct">%0</span>
+            </div>
+            <div id="stat30d" class="stat-value">0 dk</div>
+            <div id="goal30dText" class="stat-sub">Hedef: 2700 dk</div>
+            <div class="progress-bar"><div id="bar30d" class="progress-fill indigo"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <div class="row between wrap">
+          <h3>Bugünkü Dersler</h3>
+          <span class="muted">Haftalık programa göre</span>
+        </div>
+        <div id="todayLessonsStrip" class="today-lessons" style="margin-top: 8px;"></div>
+      </div>
+    </section>
+
+    <section id="sec-schedule" class="card">
+      <div class="row between wrap">
+        <div>
+          <h2>Haftalık Ders Programı</h2>
+          <p class="muted">Derslerini saat, oda/not ve canlı renk bloklarıyla düzenle</p>
+        </div>
+        <div class="row wrap">
+          <button type="button" class="small tab active" data-sched-view="all">7 Gün</button>
+          <button type="button" class="small tab" data-sched-view="weekday">Hafta İçi (5 Gün)</button>
+        </div>
+      </div>
+
+      <form id="scheduleForm" class="form-grid">
+        <select id="dayInput" required>
+          <option value="Pazartesi">Pazartesi</option>
+          <option value="Salı">Salı</option>
+          <option value="Çarşamba">Çarşamba</option>
+          <option value="Perşembe">Perşembe</option>
+          <option value="Cuma">Cuma</option>
+          <option value="Cumartesi">Cumartesi</option>
+          <option value="Pazar">Pazar</option>
+        </select>
+        <input id="schedLessonInput" type="text" placeholder="Ders (ör. Fen Bilimleri)" required />
+        <input id="schedTimeInput" type="text" placeholder="Saat (ör. 08:30 - 10:00)" required />
+        <input id="schedRoomInput" type="text" placeholder="Sınıf / Not (ör. Oda 2A)" />
+        <select id="schedColorInput">
+          <option value="#2563eb">Mavi</option>
+          <option value="#0ea5e9">Turkuaz</option>
+          <option value="#10b981">Yeşil</option>
+          <option value="#f59e0b">Sarı</option>
+          <option value="#f97316">Turuncu</option>
+          <option value="#ec4899">Pembe</option>
+          <option value="#8b5cf6">Mor</option>
+        </select>
+        <button type="submit" class="primary">Programa Ekle</button>
+      </form>
+
+      <div id="weeklyScheduleBoard" class="schedule-board" style="margin-top: 16px;"></div>
+    </section>
+
+    <section id="sec-calendar" class="grid-2">
+      <div class="card">
+        <div class="row between">
+          <h2>Entegre Takvim</h2>
+          <div class="row">
+            <button id="prevMonthBtn" type="button" class="small">‹</button>
+            <span id="calMonthLabel" class="cal-month-title"></span>
+            <button id="nextMonthBtn" type="button" class="small">›</button>
+          </div>
+        </div>
+        <p class="muted">Etkinlikli günlerde renkli noktalar görünür; güne dokunarak filtreleyebilirsin.</p>
+
+        <div class="cal-weekdays">
+          <span>Pzt</span><span>Sal</span><span>Çrş</span><span>Prş</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+        </div>
+        <div id="calendarGrid" class="cal-grid"></div>
+
+        <div class="row between" style="margin-top: 12px;">
+          <span id="selectedDateLabel" class="muted">Seçili gün: Tümü</span>
+          <button id="clearDateFilterBtn" type="button" class="small">Tüm Tarihleri Göster</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ajanda: Ödev, Sınav ve Görevler</h2>
+        <form id="taskForm" class="form-grid">
+          <select id="taskTypeInput">
+            <option value="Ödev">Ödev</option>
+            <option value="Sınav">Sınav</option>
+            <option value="Görev">Görev</option>
+          </select>
+          <input id="taskLessonInput" type="text" placeholder="Ders (ör. Fizik)" required />
+          <input id="taskTitleInput" type="text" placeholder="Açıklama (ör. Kinematik sınavı)" required />
+          <input id="taskDateInput" type="date" required />
+          <button type="submit" class="primary full">Ajandaya Ekle</button>
+        </form>
+
+        <div class="row wrap" style="margin-top: 12px;">
+          <button type="button" class="small tab active" data-task-filter="all">Tümü</button>
+          <button type="button" class="small tab" data-task-filter="open">Bekleyen</button>
+          <button type="button" class="small tab" data-task-filter="done">Tamamlanan</button>
+        </div>
+
+        <div id="taskList" class="list" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <section id="sec-focus" class="grid-2">
+      <div class="card">
+        <h2>Odak Zamanlayıcı</h2>
+        <div class="row wrap" style="margin-top: 10px;">
+          <button type="button" class="small" data-preset="45">45 dk</button>
+          <button type="button" class="small" data-preset="25">25 dk</button>
+          <button type="button" class="small" data-preset="15">15 dk</button>
+          <input id="customMin" type="number" min="1" max="240" value="45" class="input-sm" />
+          <button id="setCustomBtn" type="button" class="small">Ayarla</button>
+        </div>
+
+        <div id="timerDisplay" class="timer-display">45:00</div>
+
+        <div class="form-grid">
+          <input id="timerLesson" type="text" placeholder="Ders (ör. Matematik)" />
+          <input id="timerTopic" type="text" placeholder="Konu (ör. İntegral)" />
+        </div>
+
+        <div class="row wrap" style="margin-top: 12px;">
+          <button id="startPauseBtn" type="button" class="primary">Başlat</button>
+          <button id="resetTimerBtn" type="button">Sıfırla</button>
+          <button id="finishTimerBtn" type="button" class="success">Bitir ve Kaydet</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Çalışma Oturumu Ekle</h2>
+        <form id="addForm" class="form-grid">
+          <input id="lessonInput" type="text" placeholder="Ders (ör. Biyoloji)" required />
+          <input id="topicInput" type="text" placeholder="Konu (ör. Genetik)" required />
+          <input id="minutesInput" type="number" min="1" max="600" value="45" required />
+          <input id="dateInput" type="date" required />
+          <select id="statusInput">
+            <option value="completed">Tamamlandı</option>
+            <option value="planned">Planlandı</option>
+          </select>
+          <button type="submit" class="primary full">Oturum Ekle</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row between wrap">
+        <h2>Ders Bazlı Süre Özeti</h2>
+        <div class="row">
+          <button type="button" class="small tab active" data-summary-range="1">1g</button>
+          <button type="button" class="small tab" data-summary-range="7">7g</button>
+          <button type="button" class="small tab" data-summary-range="30">30g</button>
+          <button type="button" class="small tab" data-summary-range="all">Tümü</button>
+        </div>
+      </div>
+      <div id="subjectSummaryList" class="list" style="margin-top: 12px;"></div>
+    </section>
+
+    <section class="card">
+      <div class="row between wrap">
+        <h2>Çalışma Kayıtları</h2>
+        <div class="row wrap">
+          <button type="button" class="small tab active" data-filter="all">Tümü</button>
+          <button type="button" class="small tab" data-filter="today">Bugün</button>
+          <button type="button" class="small tab" data-filter="future">Gelecek</button>
+          <button type="button" class="small tab" data-filter="past">Geçmiş</button>
+        </div>
+      </div>
+      <div id="sessionList" class="list" style="margin-top: 12px;"></div>
+    </section>
+
+    <section id="sec-backup" class="card">
+      <div class="row between wrap">
+        <div>
+          <h2>Yerel Yedekleme &amp; Gizlilik (Qnet)</h2>
+          <p class="muted">
+            Hiçbir veri sunucuya gönderilmez, reklam veya takip modülü bulunmaz. Tüm kayıtlar cihazınızda saklanır.
+          </p>
+        </div>
+        <div class="row wrap">
+          <button id="exportBtn" type="button" class="primary">JSON Yedek İndir</button>
+          <button id="importBtn" type="button">JSON Geri Yükle</button>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
